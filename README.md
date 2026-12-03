@@ -17,6 +17,9 @@ A simple desktop tool for installing and uninstalling **Monster Hunter: World** 
 - **Fast and responsive:** the mods folder is scanned in the background and cached, so large libraries don't freeze the window.
 - **Already-installed mods are recognized:** if files in your game folder are identical to a mod in your library, they are adopted automatically.
 
+![Janela principal](docs/MHWModManagerMenu.png)
+![Tela de conflitos](docs/MHWModManagerConflict.png)
+
 ## Requirements
 
 - Windows 10 or 11
