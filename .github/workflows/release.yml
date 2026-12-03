@@ -1,0 +1,29 @@
+name: Build release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller py7zr rarfile
+      - name: Build (7-Zip is preinstalled on the runner and gets embedded)
+        shell: cmd
+        run: >
+          pyinstaller --onefile --noconsole --name MHWModManager --collect-all py7zr
+          --add-binary "C:\Program Files\7-Zip\7z.exe;7zip"
+          --add-binary "C:\Program Files\7-Zip\7z.dll;7zip"
+          --add-data "C:\Program Files\7-Zip\License.txt;7zip"
+          modmanager.py
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/MHWModManager.exe
