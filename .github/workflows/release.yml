@@ -16,14 +16,17 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyinstaller py7zr rarfile
-      - name: Build (7-Zip is preinstalled on the runner and gets embedded)
+      - name: Build (folder mode; 7-Zip is preinstalled on the runner and gets embedded)
         shell: cmd
         run: >
-          pyinstaller --onefile --noconsole --name MHWModManager --collect-all py7zr
+          pyinstaller --onedir --noconsole --name MHWModManager --collect-all py7zr
           --add-binary "C:\Program Files\7-Zip\7z.exe;7zip"
           --add-binary "C:\Program Files\7-Zip\7z.dll;7zip"
           --add-data "C:\Program Files\7-Zip\License.txt;7zip"
           modmanager.py
+      - name: Zip the build
+        shell: pwsh
+        run: Compress-Archive -Path dist/MHWModManager -DestinationPath dist/MHWModManager.zip -Force
       - uses: softprops/action-gh-release@v2
         with:
-          files: dist/MHWModManager.exe
+          files: dist/MHWModManager.zip
